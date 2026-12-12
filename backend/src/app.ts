@@ -27,6 +27,7 @@ app.use(cookieParser());
 if (env.NODE_ENV === "development") {
   app.use(morgan("dev"));
 }
+app.set("trust proxy", 1);
 app.use("/api/documents", documentRoutes);
 // API routes
 app.use("/api/health", healthRoutes);
