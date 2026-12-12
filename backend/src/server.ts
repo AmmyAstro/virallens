@@ -1,18 +1,16 @@
-
 import app from "./app";
 import { env } from "./config/env";
 import { prisma } from "./lib/prisma";
 
 async function startServer() {
   try {
-    // Verify database connection
     await prisma.$connect();
 
     console.log("PostgreSQL connected successfully");
 
-    const server = app.listen(env.PORT, () => {
+    const server = app.listen(env.PORT, "0.0.0.0", () => {
       console.log(
-        `Virallens backend running at http://localhost:${env.PORT}`
+        `ViralLens backend running on port ${env.PORT}`
       );
     });
 
