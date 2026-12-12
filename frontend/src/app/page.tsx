@@ -11,20 +11,32 @@ interface HealthResponse {
 }
 
 async function getBackendStatus(): Promise<HealthResponse | null> {
+  if (!API_URL) {
+    console.error("NEXT_PUBLIC_API_URL is missing");
+    return null;
+  }
+
   try {
     const response = await fetch(`${API_URL}/health`, {
       cache: "no-store",
-      signal: AbortSignal.timeout(3000),
+      signal: AbortSignal.timeout(15000),
     });
 
-    if (!response.ok) return null;
+    if (!response.ok) {
+      console.error("Health check failed:", response.status);
+      return null;
+    }
 
-    return await response.json();
-  } catch {
+    const data: HealthResponse = await response.json();
+
+    console.log("Backend health:", data);
+
+    return data;
+  } catch (error) {
+    console.error("Backend connection failed:", error);
     return null;
   }
 }
-
 // Separate async component for dynamic backend data
 async function BackendStatus() {
   const backend = await getBackendStatus();
