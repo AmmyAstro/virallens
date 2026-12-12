@@ -120,13 +120,13 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
         throw new Error(data.message || "Authentication failed");
       }
 
-await refreshAuth();
+      await refreshAuth();
 
-setPassword("");
-setConfirmPassword("");
+      setPassword("");
+      setConfirmPassword("");
 
-onClose();
-router.replace("/dashboard");
+      onClose();
+      router.replace("/dashboard");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to authenticate");
     } finally {
