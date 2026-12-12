@@ -22,22 +22,18 @@ export default function HomeActions() {
   }, []);
 
   const handleUploadClick = () => {
-    // Wait until the initial authentication check finishes.
     if (isLoading) return;
 
-    // Already authenticated: open personal dashboard.
     if (isAuthenticated) {
       router.push("/dashboard");
       return;
     }
 
-    // Not authenticated: show sign in / sign up modal.
     openAuthModal();
   };
 
   return (
     <>
-      {/* Upload Documents Button */}
       <button
         id="explore"
         type="button"

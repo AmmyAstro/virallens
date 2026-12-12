@@ -228,7 +228,7 @@ export async function processPdfUpload(
 
     if (!pages.length) {
       throw new Error(
-        "No readable text found. Scanned PDFs require OCR support."
+       "No readable text could be extracted from this PDF. The document may be blank, corrupted, or unsupported."
       );
     }
 

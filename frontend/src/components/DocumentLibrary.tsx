@@ -201,9 +201,6 @@ const [uploadedDocumentId, setUploadedDocumentId] = useState<string | null>(null
   }
 };
 
-  // --------------------------------------------------
-  // Remove Selected PDF
-  // --------------------------------------------------
 const handleRemoveSelectedFile = () => {
   if (uploading) return;
 
@@ -217,9 +214,6 @@ const handleRemoveSelectedFile = () => {
   }
 };
 
-  // --------------------------------------------------
-  // Delete Document
-  // --------------------------------------------------
 
   const handleDelete = async (documentId: string) => {
     const confirmed = window.confirm(
@@ -253,9 +247,6 @@ const handleRemoveSelectedFile = () => {
     }
   };
 
-  // --------------------------------------------------
-  // Filter Documents
-  // --------------------------------------------------
 
   const filteredDocuments = documents.filter((document) =>
     document.name.toLowerCase().includes(search.toLowerCase())
@@ -265,16 +256,9 @@ const handleRemoveSelectedFile = () => {
     (document) => document.status === "READY"
   ).length;
 
-  // --------------------------------------------------
-  // Render
-  // --------------------------------------------------
-
   return (
     <div className="flex-1 overflow-y-auto p-8">
 
-      {/* --------------------------------------------- */}
-      {/* PDF Upload / Selected File Section */}
-      {/* --------------------------------------------- */}
 
       <div
         onClick={() => {

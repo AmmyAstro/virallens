@@ -94,16 +94,12 @@ export default function DashboardPage() {
           <nav className="flex-1 space-y-1 px-3">
             {[
               { name: "Home", active: true, count: null },
-              { name: "Documents", active: false, count: 12 },
-              { name: "Chat", active: false, count: null },
-              { name: "APIs", active: false, count: null },
-              { name: "Subscription", active: false, count: null },
               { name: "Settings", active: false, count: null },
             ].map((item) => (
               <a
                 key={item.name}
                 href="#"
-                className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-sm transition ${
+                className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs transition ${
                   item.active
                     ? "bg-white/10 text-white"
                     : "text-white/60 hover:bg-white/5 hover:text-white"
@@ -132,7 +128,7 @@ export default function DashboardPage() {
             </div>
             <button
               onClick={handleLogout}
-              className="w-full rounded-xl border border-white/10 py-2 text-sm text-white/70 transition hover:bg-white/5 hover:text-white"
+              className="w-full rounded-full border cursor-pointer border-white/10 py-2 text-xs text-white/70 transition hover:bg-white/5 hover:text-white"
             >
               Sign Out
             </button>
@@ -144,13 +140,13 @@ export default function DashboardPage() {
           {/* Top bar */}
           <header className="flex items-center justify-between border-b border-white/10 px-8 py-5">
             <div>
-              <button className="mb-1 flex items-center gap-1 text-sm text-white/50 hover:text-white">
+              <button className="mb-1 flex items-center gap-1 text-xs text-white/50 hover:text-white">
                 <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                 </svg>
                 Back to Workspace
               </button>
-              <h1 className="text-2xl font-bold">My Files & Assets</h1>
+              <h1 className="text-xl font-bold">My Files & Assets</h1>
             </div>
 
             <div className="flex items-center gap-3">

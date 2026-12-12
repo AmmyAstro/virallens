@@ -1,6 +1,6 @@
-﻿# ViralLens
+# ViralLens
 
-**Chat With Your Documents — AI-powered Retrieval-Augmented Generation (RAG).**
+**Chat With Your Documents � AI-powered Retrieval-Augmented Generation (RAG).**
 
 ViralLens allows users to upload PDF documents and ask questions about their content using an AI-powered conversational interface.
 
@@ -20,14 +20,14 @@ ViralLens allows users to upload PDF documents and ask questions about their con
 
 ```text
 virallens/
-├── frontend/          # Next.js + TypeScript + Tailwind CSS
-├── backend/           # Express.js + TypeScript
-├── docs/              # Project documentation
-├── docker-compose.yml
-├── README.md
-├── .env.example
-├── .gitignore
-└── CLAUDE.md
++-- frontend/          # Next.js + TypeScript + Tailwind CSS
++-- backend/           # Express.js + TypeScript
++-- docs/              # Project documentation
++-- docker-compose.yml
++-- README.md
++-- .env.example
++-- .gitignore
++-- CLAUDE.md
 ```
 
 ## Tech Stack
@@ -124,3 +124,21 @@ See the `docs/` directory for architecture and development documentation.
 ## License
 
 This project is developed as part of a technical assessment.
+
+
+
+## Engineering Decisions
+
+### OCR as a Fallback
+
+Instead of running OCR on every PDF page, ViralLens first attempts native text extraction.
+
+OCR is triggered only when a page contains insufficient readable text. This avoids unnecessary processing for normal digital PDFs while supporting scanned documents.
+
+### AI-Assisted Development
+
+AI coding tools were used during development and implementation.
+
+Generated code was reviewed and validated rather than accepted blindly. TypeScript compilation, Prisma validation, and manual testing were used to identify implementation issues.
+
+One important engineering consideration was ensuring that OCR-extracted content retained its original page number so that the RAG pipeline could provide meaningful source references.
