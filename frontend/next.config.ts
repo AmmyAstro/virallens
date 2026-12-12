@@ -1,9 +1,11 @@
+
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   output: "standalone",
+
   turbopack: {
     rules: {
       "*.css": {
@@ -12,6 +14,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
+
   async rewrites() {
     return [
       {
