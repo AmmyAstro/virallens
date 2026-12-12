@@ -23,7 +23,11 @@ export function requireAuth(
 ) {
   try {
     const token = req.cookies?.[COOKIE_NAME];
-
+console.log("AUTH DEBUG:", {
+  cookieKeys: Object.keys(req.cookies ?? {}),
+  hasAuthCookie: Boolean(req.cookies?.virallens_token),
+  cookieHeaderPresent: Boolean(req.headers.cookie),
+});
     if (!token) {
       return res.status(401).json({
         success: false,
