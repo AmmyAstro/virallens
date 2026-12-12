@@ -234,9 +234,3 @@ export const logout = (_req: Request, res: Response) => {
     message: "Signed out successfully",
   });
 };
-
-  return res.status(200).json({
-    success: true,
-    message: "Signed out successfully",
-  });
-};
