@@ -1,0 +1,414 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =========================================
+   VIRALLENS - ABSTRACT GRADIENT BACKGROUND
+========================================= */
+
+/* =========================================
+   UPLOAD BUTTON - ANIMATED NEON GLOW
+========================================= */
+
+.upload-glow-button {
+  isolation: isolate;
+  background: linear-gradient(
+    110deg,
+    #6500ff,
+    #a000ff,
+    #e000b8,
+    #503cff,
+    #6500ff
+  );
+  background-size: 300% 300%;
+  animation: upload-gradient 5s ease infinite;
+  box-shadow:
+    0 0 15px rgba(124, 58, 237, 0.5),
+    0 0 35px rgba(147, 51, 234, 0.35),
+    0 0 65px rgba(79, 70, 229, 0.2);
+}
+
+.upload-button-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 45%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  animation: upload-shine 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes upload-gradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes upload-shine {
+  0%, 65%, 100% {
+    transform: translateX(-120%);
+  }
+  85% {
+    transform: translateX(120%);
+  }
+}
+
+/* =========================================
+   AUTH MODAL - GLASSMORPHISM
+========================================= */
+
+.auth-modal-backdrop {
+  background: rgba(3, 2, 15, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: modal-backdrop-in 0.3s ease;
+}
+
+.auth-modal-border {
+  background: linear-gradient(
+    135deg,
+    #ff315d,
+    #a000ff,
+    #6945ff,
+    #2563eb,
+    #ec4899
+  );
+  background-size: 300% 300%;
+  animation: modal-border-glow 7s ease infinite;
+  box-shadow:
+    0 0 25px rgba(139, 92, 246, 0.22),
+    0 0 70px rgba(79, 70, 229, 0.13);
+}
+
+.auth-modal-surface {
+  background: linear-gradient(
+    135deg,
+    rgba(16, 12, 38, 0.98),
+    rgba(9, 9, 28, 0.97)
+  );
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+}
+
+.auth-modal-aside {
+  background: linear-gradient(
+    145deg,
+    rgba(75, 29, 151, 0.28),
+    rgba(25, 24, 75, 0.7),
+    rgba(24, 30, 95, 0.45)
+  );
+}
+
+.auth-aside-glow {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  top: 5%;
+  right: -35%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(147, 51, 234, 0.42),
+    rgba(79, 70, 229, 0.15) 45%,
+    transparent 70%
+  );
+  filter: blur(35px);
+  pointer-events: none;
+}
+
+.auth-gradient-text {
+  background: linear-gradient(
+    90deg,
+    #e879f9,
+    #a78bfa,
+    #60a5fa
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Input fields */
+
+.auth-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow:
+    inset 2px 2px 5px rgba(0, 0, 0, 0.18),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.015);
+  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.auth-input-wrapper:focus-within {
+  border-color: rgba(167, 139, 250, 0.75);
+  background: rgba(139, 92, 246, 0.07);
+  box-shadow:
+    0 0 0 3px rgba(139, 92, 246, 0.09),
+    0 0 22px rgba(139, 92, 246, 0.12);
+}
+
+/* Submit button */
+
+.auth-submit-button {
+  background: linear-gradient(
+    110deg,
+    #993aed,
+    #f755e7,
+    #e54683,
+    #2543eb
+  );
+  background-size: 200% 200%;
+  animation: upload-gradient 5s ease infinite;
+  box-shadow:
+    0 6px 20px rgba(124, 58, 237, 0.25);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.auth-submit-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 28px rgba(124, 58, 237, 0.4),
+    0 0 25px rgba(79, 70, 229, 0.2);
+}
+
+@keyframes modal-border-glow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes modal-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upload-glow-button,
+  .upload-button-shine,
+  .auth-modal-border,
+  .auth-submit-button {
+    animation: none;
+  }
+}
+.hero-background {
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(28, 10, 95, 0.35) 0%,
+      transparent 65%
+    ),
+    #050414;
+}
+
+/* Gradient orb base */
+
+.gradient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(65px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Purple glow */
+
+.orb-purple {
+  width: 55vw;
+  height: 65vw;
+  min-width: 500px;
+  min-height: 500px;
+  top: -28%;
+  right: -8%;
+  background: linear-gradient(
+    135deg,
+    #4b00ff 0%,
+    #8500ff 35%,
+    #c900e8 70%,
+    #ff4c85 100%
+  );
+  transform: rotate(-35deg);
+  opacity: 0.9;
+}
+
+/* Orange / pink glow */
+
+.orb-orange {
+  width: 55vw;
+  height: 30vw;
+  min-width: 450px;
+  min-height: 300px;
+  top: 18%;
+  right: -12%;
+  background: linear-gradient(
+    90deg,
+    #a900ff 0%,
+    #ff3c88 45%,
+    #ff7136 75%,
+    #ffb52e 100%
+  );
+  filter: blur(55px);
+  transform: rotate(-25deg);
+  opacity: 0.95;
+}
+
+/* Bottom-left pink glow */
+
+.orb-pink {
+  width: 48vw;
+  height: 32vw;
+  min-width: 400px;
+  min-height: 300px;
+  bottom: -22%;
+  left: -18%;
+  background: linear-gradient(
+    120deg,
+    #ff542e 0%,
+    #f000b9 45%,
+    #6600ff 100%
+  );
+  transform: rotate(25deg);
+  opacity: 0.95;
+}
+
+/* Blue / violet center glow */
+
+.orb-blue {
+  width: 38vw;
+  height: 38vw;
+  min-width: 350px;
+  min-height: 350px;
+  top: 12%;
+  left: 28%;
+  background: radial-gradient(
+    circle,
+    rgba(92, 0, 255, 0.95) 0%,
+    rgba(118, 0, 255, 0.55) 40%,
+    transparent 72%
+  );
+  filter: blur(75px);
+  opacity: 0.8;
+}
+
+/* Dark overlay for readability */
+
+.gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(5, 4, 20, 0.25) 0%,
+    rgba(5, 4, 20, 0.05) 50%,
+    rgba(5, 4, 20, 0.15) 100%
+  );
+  pointer-events: none;
+}
+
+/* Responsive adjustments */
+
+@media (max-width: 1023px) {
+  .orb-purple {
+    width: 85vw;
+    height: 85vw;
+    top: -15%;
+    right: -30%;
+  }
+
+  .orb-orange {
+    width: 90vw;
+    height: 60vw;
+    top: 20%;
+    right: -35%;
+  }
+
+  .orb-blue {
+    width: 70vw;
+    height: 70vw;
+    left: 10%;
+    top: 15%;
+  }
+
+  .orb-pink {
+    width: 75vw;
+    height: 60vw;
+    bottom: -10%;
+    left: -35%;
+  }
+}
+
+@media (max-width: 640px) {
+  .gradient-orb {
+    filter: blur(55px);
+  }
+
+  .orb-purple {
+    min-width: 350px;
+    min-height: 350px;
+    top: -5%;
+    right: -55%;
+  }
+
+  .orb-orange {
+    min-width: 350px;
+    min-height: 250px;
+    top: 25%;
+    right: -55%;
+  }
+
+  .orb-blue {
+    min-width: 280px;
+    min-height: 280px;
+    top: 20%;
+    left: -10%;
+  }
+
+  .orb-pink {
+    min-width: 300px;
+    min-height: 250px;
+    bottom: -5%;
+    left: -45%;
+  }
+}
