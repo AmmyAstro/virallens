@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -14,10 +13,7 @@ interface AuthModalProps {
   onClose: () => void;
 }
 
-export default function AuthModal({
-  isOpen,
-  onClose,
-}: AuthModalProps) {
+export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
   const router = useRouter();
   const { refreshAuth } = useAuth();
 
@@ -75,9 +71,7 @@ export default function AuthModal({
     setConfirmPassword("");
   };
 
-  const handleSubmit = async (
-    event: React.FormEvent<HTMLFormElement>
-  ) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     setError("");
@@ -97,10 +91,7 @@ export default function AuthModal({
     setLoading(true);
 
     try {
-      const endpoint =
-        mode === "signin"
-          ? "/auth/login"
-          : "/auth/register";
+      const endpoint = mode === "signin" ? "/auth/login" : "/auth/register";
 
       const payload =
         mode === "signin"
@@ -126,18 +117,10 @@ export default function AuthModal({
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.message || "Authentication failed"
-        );
+        throw new Error(data.message || "Authentication failed");
       }
 
-   const authenticatedUser = await refreshAuth();
-
-if (!authenticatedUser) {
-  throw new Error(
-    "Login successful, but session verification failed. Please try again."
-  );
-}
+await refreshAuth();
 
 setPassword("");
 setConfirmPassword("");
@@ -145,11 +128,7 @@ setConfirmPassword("");
 onClose();
 router.replace("/dashboard");
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Unable to authenticate"
-      );
+      setError(err instanceof Error ? err.message : "Unable to authenticate");
     } finally {
       setLoading(false);
     }
@@ -168,7 +147,6 @@ router.replace("/dashboard");
     >
       <div className="auth-modal-border relative my-auto w-full max-w-4xl rounded-[30px] p-[1px]">
         <div className="auth-modal-surface relative overflow-hidden rounded-[29px]">
-
           {/* Close button */}
           <button
             type="button"
@@ -190,19 +168,15 @@ router.replace("/dashboard");
           </button>
 
           <div className="grid min-h-[500px] md:grid-cols-2">
-
             {/* Left: Authentication form */}
             <div className="relative flex flex-col justify-center px-7 py-14 sm:px-12 md:px-14">
-
               <div className="mb-9">
                 <p className="text-xs font-semibold tracking-[0.25em] text-purple-400">
                   VIRALLENS
                 </p>
 
                 <h2 className="mt-3 text-xl font-semibold tracking-tight text-white sm:text-3xl">
-                  {mode === "signin"
-                    ? "Welcome back."
-                    : "Create account."}
+                  {mode === "signin" ? "Welcome back." : "Create account."}
                 </h2>
 
                 <p className="mt-2 text-xs leading-6 text-white/50">
@@ -212,11 +186,7 @@ router.replace("/dashboard");
                 </p>
               </div>
 
-              <form
-                onSubmit={handleSubmit}
-                className="space-y-5"
-              >
-
+              <form onSubmit={handleSubmit} className="space-y-5">
                 {/* Email */}
                 <div>
                   <label
@@ -244,9 +214,7 @@ router.replace("/dashboard");
                       placeholder="you@example.com"
                       autoComplete="email"
                       value={email}
-                      onChange={(event) =>
-                        setEmail(event.target.value)
-                      }
+                      onChange={(event) => setEmail(event.target.value)}
                       required
                       className="w-full bg-transparent text-sm text-white outline-none placeholder:text-white/30"
                     />
@@ -279,15 +247,11 @@ router.replace("/dashboard");
                       type="password"
                       placeholder="Enter your password"
                       autoComplete={
-                        mode === "signin"
-                          ? "current-password"
-                          : "new-password"
+                        mode === "signin" ? "current-password" : "new-password"
                       }
                       minLength={8}
                       value={password}
-                      onChange={(event) =>
-                        setPassword(event.target.value)
-                      }
+                      onChange={(event) => setPassword(event.target.value)}
                       required
                       className="w-full bg-transparent text-sm text-white outline-none placeholder:text-white/30"
                     />
@@ -355,9 +319,7 @@ router.replace("/dashboard");
                       ? "Sign In"
                       : "Create Account"}
 
-                  {!loading && (
-                    <span className="ml-2">→</span>
-                  )}
+                  {!loading && <span className="ml-2">→</span>}
                 </button>
               </form>
 
@@ -368,7 +330,6 @@ router.replace("/dashboard");
 
             {/* Right: Welcome / Create account panel */}
             <div className="auth-modal-aside relative hidden flex-col justify-between overflow-hidden p-12 md:flex">
-
               <div className="auth-aside-glow" />
 
               <div className="relative z-10">
@@ -377,34 +338,24 @@ router.replace("/dashboard");
                 </span>
 
                 <h3 className="mt-6 text-2xl font-bold leading-tight">
-                  Your knowledge.
-
-                  Your documents.
+                  Your knowledge. Your documents.
                   <br />
-
-                  <span className="auth-gradient-text">
-                    One conversation.
-                  </span>
+                  <span className="auth-gradient-text">One conversation.</span>
                 </h3>
 
                 <p className="mt-4 max-w-sm text-xs leading-5 text-white/60">
-                  Upload your PDFs, ask questions in natural language,
-                  and explore answers grounded in your own documents
-                  with relevant source citations.
+                  Upload your PDFs, ask questions in natural language, and
+                  explore answers grounded in your own documents with relevant
+                  source citations.
                 </p>
               </div>
 
               <div className="relative z-10 rounded-2xl border border-white/15 bg-white/[0.07] p-6 backdrop-blur-xl">
-
                 {mode === "signin" ? (
                   <>
-                    <p className="text-xs text-white/60">
-                      New to Virallens?
-                    </p>
+                    <p className="text-xs text-white/60">New to Virallens?</p>
 
-                    <h4 className="mt-1 text-xl">
-                      Create your account
-                    </h4>
+                    <h4 className="mt-1 text-xl">Create your account</h4>
 
                     <p className="mt-1 text-xs leading-6 text-white/50">
                       Get started with your own intelligent document workspace.
@@ -443,10 +394,8 @@ router.replace("/dashboard");
                     </button>
                   </>
                 )}
-
               </div>
             </div>
-
           </div>
         </div>
       </div>
