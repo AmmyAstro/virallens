@@ -13,7 +13,9 @@ const COOKIE_MAX_AGE = 60 * 60 * 1000;
 const cookieOptions = {
   httpOnly: true,
   secure: env.NODE_ENV === "production",
-  sameSite: "lax" as const,
+  sameSite: env.NODE_ENV === "production"
+    ? ("none" as const)
+    : ("lax" as const),
   path: "/",
   maxAge: COOKIE_MAX_AGE,
 };
@@ -221,9 +223,17 @@ export const logout = (_req: Request, res: Response) => {
   res.clearCookie(COOKIE_NAME, {
     httpOnly: true,
     secure: env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: env.NODE_ENV === "production"
+      ? ("none" as const)
+      : ("lax" as const),
     path: "/",
   });
+
+  return res.status(200).json({
+    success: true,
+    message: "Signed out successfully",
+  });
+};
 
   return res.status(200).json({
     success: true,
